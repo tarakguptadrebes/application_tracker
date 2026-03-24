@@ -1,0 +1,39 @@
+<div class="dashboard-container">
+    <div class="add-job-form">
+        <input #roleInput type="text" placeholder="Role">
+        <input #companyInput type="text" placeholder="Company">
+        <select #statusInput>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+        <input #dateInput type="date">
+        <button (click)="addNewJob(roleInput.value, companyInput.value, statusInput.value, dateInput.value)">Add Job</button>
+    </div>
+    <header>
+        <h1>My Job Applications</h1>
+        <div class="stats">
+            <p>Total Applications: {{myJobs.length}}</p>
+            <p>Applied: {{myJobs.filter(job => job.status === 'Applied').length}}</p>
+            <p>Interview: {{myJobs.filter(job => job.status === 'Interview').length}}</p>
+            <p>Offer: {{myJobs.filter(job => job.status === 'Offer').length}}</p>
+            <p>Rejected: {{myJobs.filter(job => job.status === 'Rejected').length}}</p>
+        </div>
+    </header>
+    <div class="job-list">
+        <div class="job-card" *ngFor="let job of myJobs">
+            <h2>{{ job.role }} at {{ job.company }}</h2>
+            <p>Status: {{ job.status }}</p>
+            <p>Applied on: {{ job.date }}</p>
+            <label for="status">Update Status:</label>
+            <select #newStatus [value]="job.status" (change)="changeStatus(job.id, newStatus.value)">
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+            <button (click)="removeJob(job.id)">Remove Job</button>
+        </div>
+    </div>
+</div>
